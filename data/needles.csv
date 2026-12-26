@@ -1,0 +1,8 @@
+needle_type,geometry,typical_tissues,notes,source
+Taper point (round body),"round cross-section, sharp tip","soft tissue: bowel, vessels, muscle, fascia, subcuticular",splits rather than cuts fibres; not for tough skin/scar,Ethicon suture chart (J&J MedTech) https://jnjmedtech.com/system/files/pdf/Ethicon%20Suture%20Chart.pdf
+Reverse cutting,"triangular cross-section, cutting edge on outer curve","skin, tendon, tough tissue",stronger than conventional cutting; less cut-out,Ethicon suture chart (J&J MedTech) https://jnjmedtech.com/system/files/pdf/Ethicon%20Suture%20Chart.pdf
+Conventional cutting,"triangular cross-section, cutting edge on inner curve","skin, ophthalmic (selected)",higher cut-out risk than reverse cutting,Ethicon suture chart (J&J MedTech) https://jnjmedtech.com/system/files/pdf/Ethicon%20Suture%20Chart.pdf
+Spatula (side cutting),flat spatula profile,"ophthalmic, microsurgery",designed for lamellar dissection in cornea/sclera,Ethicon suture chart (J&J MedTech) https://jnjmedtech.com/system/files/pdf/Ethicon%20Suture%20Chart.pdf
+Blunt point,rounded blunt tip,"friable tissue: liver, kidney, spleen, cervix",reduces needlestick and tissue tearing; needs more force,Ethicon suture chart (J&J MedTech) https://jnjmedtech.com/system/files/pdf/Ethicon%20Suture%20Chart.pdf
+Taper-cut,taper body with cutting tip,"calcified/tough tissue, cardiovascular, tendon",combines penetration with round-body hole,Ethicon suture chart (J&J MedTech) https://jnjmedtech.com/system/files/pdf/Ethicon%20Suture%20Chart.pdf
+Diamond point,diamond cross-section tip,"microsurgery, ophthalmic",fine penetration with strength,Ethicon suture chart (J&J MedTech) https://jnjmedtech.com/system/files/pdf/Ethicon%20Suture%20Chart.pdf

@@ -14,7 +14,10 @@ Maintained by [@sunyeung222](https://github.com/sunyeung222).
 
 | File | Contents |
 |---|---|
-| `data/sutures.csv` | 36 material/brand records (PGA, PGLA incl. rapid, PDO, poliglecaprone, polyglyconate, glycomer, polyglytone, plain/chromic/fast gut, PP, nylon, polyester, silk, stainless steel, PVDF, UHMWPE, ePTFE, polybutester, barbed variants, cotton) |
+| `data/sutures.csv` | 88 material/brand records — Ethicon, Medtronic, B. Braun, Resorba, Assut, Peters Surgical, SMI, DemeTECH, Arthrex, Gore, Corza (Quill/Sharpoint), MANI and Chinese manufacturers (金环/威高 etc.) from public catalogues; absorbable, nonabsorbable, antibacterial-coated, barbed and ophthalmic/microsurgery lines |
+| `data/products.csv` | 129 product SKUs (product code, brand, USP/metric size, length, needle code/length/shape, colour) from public catalogues |
+| `data/needle-catalog.csv` | 75 needle codes (Ethicon FS/PS/CT/BV… with Medtronic/Covidien and B. Braun equivalents, length, arc, point type) |
+| `data/tissue-guide.csv` | 31 tissue rows: healing time, support needed, commonly used material class/sizes/needle, with literature sources (information summary, not a clinical directive) |
 | `data/usp-metric.csv` | USP size ↔ metric (EP) size ↔ diameter limits (mm), synthetic and surgical-gut scales |
 | `data/needles.csv` | Needle point geometries and typical tissues |
 
@@ -46,8 +49,11 @@ python3 tools/suture_size.py --self-test
 python3 scripts/validate.py
 ```
 
-Checks required fields are non-empty, every record has a source, absorbable
-values are from the controlled vocabulary, and size tables are consistent.
+Checks required fields are non-empty, every record in every table has a
+source URL, absorbable values are from the controlled vocabulary, product
+codes and needle codes are unique, and size tables are consistent.
+
+Competitor benchmark and positioning: see `docs/benchmark.md`.
 
 ## Contributing
 

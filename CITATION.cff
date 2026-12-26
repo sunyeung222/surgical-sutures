@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this dataset or tools, please cite it as below."
+title: "surgical-sutures: a structured open database of surgical suture materials"
+type: dataset
+authors:
+  - alias: sunyeung222
+repository-code: "https://github.com/sunyeung222/surgical-sutures"
+license: CC-BY-4.0
+abstract: >-
+  Structured open database of surgical suture materials, product SKUs, needle
+  codes, tissue-selection reference, clinical evidence and manufacturer-stated
+  tensile-strength-retention points, with a source for every record, plus
+  selection and bench-test data-processing tools. Research and education only;
+  not for direct clinical use.
+keywords:
+  - surgical sutures
+  - medical devices
+  - open data
+  - surgery

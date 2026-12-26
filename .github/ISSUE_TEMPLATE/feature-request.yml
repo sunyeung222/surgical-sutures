@@ -1,0 +1,11 @@
+name: Feature request / 功能建议
+description: Suggest a table, tool or documentation improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: "Proposal / 建议"}
+    validations: {required: true}
+  - type: textarea
+    id: usecase
+    attributes: {label: "Use case / 使用场景"}

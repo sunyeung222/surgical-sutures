@@ -101,6 +101,16 @@ for i, r in enumerate(curves, 2):
     if "http" not in r["source"]:
         errors.append(f"tensile-curves.csv line {i}: source has no URL")
 
+regulatory = read("regulatory.csv")
+for i, r in enumerate(regulatory, 2):
+    for field in ("product_line", "manufacturer", "region", "registration_type", "registration_number", "source"):
+        if not (r.get(field) or "").strip():
+            errors.append(f"regulatory.csv line {i}: empty {field}")
+    if "http" not in r["source"]:
+        errors.append(f"regulatory.csv line {i}: source has no URL")
+    if r["registration_number"].strip() == "unknown":
+        warnings.append(f"regulatory.csv line {i} ({r['product_line']}): registration number unverified, marked unknown")
+
 for w in warnings:
     print("WARN:", w)
 if errors:
@@ -109,5 +119,5 @@ if errors:
     sys.exit(1)
 print(f"OK: {len(sutures)} suture records, {len(products)} products, {len(catalog)} needle codes, "
       f"{len(guide)} tissue-guide rows, {len(evidence)} evidence rows, {len(curves)} tensile-curve points, "
-      f"{len(usp)} USP sizes, {len(needles)} needle types; "
+      f"{len(regulatory)} regulatory records, {len(usp)} USP sizes, {len(needles)} needle types; "
       f"{len(warnings)} unknown-value warnings")

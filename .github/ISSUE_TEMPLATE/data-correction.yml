@@ -1,0 +1,16 @@
+name: Data correction / 数据修正
+description: Report a wrong or unverified value
+labels: [data]
+body:
+  - type: input
+    id: location
+    attributes: {label: "File and record / 文件与记录"}
+    validations: {required: true}
+  - type: textarea
+    id: problem
+    attributes: {label: "What is wrong / 问题"}
+    validations: {required: true}
+  - type: textarea
+    id: source
+    attributes: {label: "Verifiable source (IFU/standard/DOI) / 可核查出处"}
+    validations: {required: true}

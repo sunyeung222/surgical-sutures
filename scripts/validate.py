@@ -74,6 +74,33 @@ for i, r in enumerate(guide, 2):
     if "http" not in r["source"]:
         errors.append(f"tissue-guide.csv line {i}: source has no URL")
 
+evidence = read("evidence.csv")
+seen_dois = set()
+for i, r in enumerate(evidence, 2):
+    for field in ("topic", "study_type", "year", "key_finding", "doi", "source"):
+        if not (r.get(field) or "").strip():
+            errors.append(f"evidence.csv line {i}: empty {field}")
+    if r["doi"] in seen_dois:
+        errors.append(f"evidence.csv line {i}: duplicate DOI {r['doi']}")
+    seen_dois.add(r["doi"])
+    if "http" not in r["source"]:
+        errors.append(f"evidence.csv line {i}: source has no URL")
+
+curves = read("tensile-curves.csv")
+for i, r in enumerate(curves, 2):
+    for field in ("brand", "material", "day", "retention_pct", "source"):
+        if not (r.get(field) or "").strip():
+            errors.append(f"tensile-curves.csv line {i}: empty {field}")
+    try:
+        if not (0 <= float(r["retention_pct"]) <= 100):
+            errors.append(f"tensile-curves.csv line {i}: retention_pct out of range")
+        if float(r["day"]) < 0:
+            errors.append(f"tensile-curves.csv line {i}: negative day")
+    except ValueError:
+        errors.append(f"tensile-curves.csv line {i}: non-numeric day/retention_pct")
+    if "http" not in r["source"]:
+        errors.append(f"tensile-curves.csv line {i}: source has no URL")
+
 for w in warnings:
     print("WARN:", w)
 if errors:
@@ -81,5 +108,6 @@ if errors:
         print("ERROR:", e)
     sys.exit(1)
 print(f"OK: {len(sutures)} suture records, {len(products)} products, {len(catalog)} needle codes, "
-      f"{len(guide)} tissue-guide rows, {len(usp)} USP sizes, {len(needles)} needle types; "
+      f"{len(guide)} tissue-guide rows, {len(evidence)} evidence rows, {len(curves)} tensile-curve points, "
+      f"{len(usp)} USP sizes, {len(needles)} needle types; "
       f"{len(warnings)} unknown-value warnings")

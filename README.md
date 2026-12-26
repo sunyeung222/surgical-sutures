@@ -14,12 +14,14 @@ Maintained by [@sunyeung222](https://github.com/sunyeung222).
 
 | File | Contents |
 |---|---|
-| `data/sutures.csv` | 88 material/brand records — Ethicon, Medtronic, B. Braun, Resorba, Assut, Peters Surgical, SMI, DemeTECH, Arthrex, Gore, Corza (Quill/Sharpoint), MANI and Chinese manufacturers (金环/威高 etc.) from public catalogues; absorbable, nonabsorbable, antibacterial-coated, barbed and ophthalmic/microsurgery lines |
-| `data/products.csv` | 129 product SKUs (product code, brand, USP/metric size, length, needle code/length/shape, colour) from public catalogues |
+| `data/sutures.csv` | 136 material/brand records — Ethicon, Medtronic, B. Braun, Resorba, Assut, Peters Surgical, SMI, DemeTECH, Arthrex, Gore, Corza (Quill/Sharpoint), MANI, Chinese manufacturers (金环/威高 etc.), Healthium/Meril (India), Ailee/Samyang (Korea), Technoflex/Shalon/Bioline (Brazil), Atramat (Mexico), Doğsan (Türkiye), Kono (Japan) and veterinary lines (KRUUSE etc.) from public catalogues; absorbable, nonabsorbable, antibacterial-coated, barbed and ophthalmic/microsurgery lines |
+| `data/products.csv` | 376 product SKUs (product code, brand, USP/metric size, length, needle code/length/shape, colour) from Ethicon/Medtronic/B. Braun public catalogues |
 | `data/needle-catalog.csv` | 75 needle codes (Ethicon FS/PS/CT/BV… with Medtronic/Covidien and B. Braun equivalents, length, arc, point type) |
 | `data/tissue-guide.csv` | 31 tissue rows: healing time, support needed, commonly used material class/sizes/needle, with literature sources (information summary, not a clinical directive) |
 | `data/usp-metric.csv` | USP size ↔ metric (EP) size ↔ diameter limits (mm), synthetic and surgical-gut scales |
 | `data/needles.csv` | Needle point geometries and typical tissues |
+| `data/evidence.csv` | 36 RCTs / systematic reviews / meta-analyses (antibacterial sutures & SSI, barbed sutures, fascial closure, skin closure, perineal repair) with key findings and DOIs |
+| `data/tensile-curves.csv` | 71 manufacturer-stated tensile-strength-retention points across 18 brand entries, plot-ready (day, retention %) |
 
 Fields in `sutures.csv`: `material, brand_examples, absorbable, structure,
 usp_sizes, metric_sizes, tensile_retention, absorption_time, needle_types,
@@ -54,6 +56,8 @@ source URL, absorbable values are from the controlled vocabulary, product
 codes and needle codes are unique, and size tables are consistent.
 
 Competitor benchmark and positioning: see `docs/benchmark.md`.
+Selection flowchart (bilingual, Mermaid): `docs/selection-flowchart.md`.
+Veterinary sutures section (bilingual): `docs/veterinary.md`.
 
 ## Contributing
 
@@ -70,8 +74,10 @@ manufacturer IFU/catalogue, a standard, or a peer-reviewed source in the
 
 ## 中文说明
 
-手术缝合线结构化开放数据库：材料、结构（单丝/编织）、USP 与公制规格、
-抗张强度保持、吸收时间、针型、适用组织与禁忌，每条记录带出处。
+手术缝合线结构化开放数据库：136 条材料/品牌记录、376 条产品 SKU、75 个针码、
+36 条临床证据（带 DOI）、71 个强度保持曲线点位；材料、结构（单丝/编织）、
+USP 与公制规格、抗张强度保持、吸收时间、针型、适用组织与禁忌，每条记录带出处。
+另有选线流程图与兽医缝线专节（docs/）。
 查不到可靠出处的数值标 `unknown`，不编造；数值冲突时以厂家 IFU 为准并注明。
 
 **非医疗建议**：本库为信息与制造参考，临床选线请遵循具体产品 IFU。

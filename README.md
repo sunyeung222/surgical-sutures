@@ -47,9 +47,9 @@ Requirements: Python 3.9+; `matplotlib` only for plotting.
 | `data/tissue-guide.csv` | 31 tissue rows: healing time, support needed, commonly used class/sizes/needle, sources |
 | `data/usp-metric.csv` | USP ↔ metric (EP) ↔ diameter limits |
 | `data/needles.csv` | Needle point geometries and typical tissues |
-| `data/evidence.csv` | 104 RCTs / systematic reviews / meta-analyses with DOIs |
+| `data/evidence.csv` | 116 RCTs / systematic reviews / meta-analyses with DOIs |
 | `data/tensile-curves.csv` | 71 manufacturer-stated retention points, 18 brands, plot-ready |
-| `data/regulatory.csv` | 144 regulatory records (FDA/CE/NMPA as sourced) |
+| `data/regulatory.csv` | 146 regulatory records (FDA/CE/NMPA as sourced) |
 | `data/glossary.csv` | 18 verified bilingual glossary terms with sources |
 | `data/data-dictionary.csv` | 97 field definitions: unit, allowed values, `unknown` semantics, source requirement |
 
@@ -89,7 +89,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Every value needs a verifiable source.
 ## 中文说明
 
 手术缝合线结构化开放数据库：155 条材料/品牌记录、638 条产品 SKU、75 个针码、
-31 条组织选线参考、104 条临床证据（带 DOI）、71 个厂家明示强度保持点位。
+31 条组织选线参考、116 条临床证据（带 DOI）、71 个厂家明示强度保持点位。
 材料、结构（单丝/编织）、USP 与公制规格、抗张强度保持、吸收时间、针型、
 适用组织与禁忌，每条记录带出处；查不到标 `unknown`（待核实），不编造。
 

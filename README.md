@@ -9,7 +9,7 @@ bench-test tools you can run directly.**
 
 Maintained by [@sunyeung222](https://github.com/sunyeung222).
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661227.svg)](https://doi.org/10.5281/zenodo.25661227)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25675627.svg)](https://doi.org/10.5281/zenodo.25675627)
 
 
 > **Research and education only — not for direct clinical use.**
@@ -71,7 +71,7 @@ Where sources conflict, manufacturer IFU values are preferred and noted.
 - [x] Bilingual glossary + data dictionary 双语术语表与数据字典
 - [ ] More brands/SKUs and evidence rows 扩品牌与证据
 - [ ] Static query page (GitHub Pages) 在线查询页
-- [x] Zenodo DOI release (10.5281/zenodo.25661227)
+- [x] Zenodo DOI release (10.5281/zenodo.25675627)
 
 ## Contributing / 贡献
 

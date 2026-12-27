@@ -4,7 +4,7 @@ title: "surgical-sutures: a structured open database of surgical suture material
 type: dataset
 authors:
   - alias: sunyeung222
-doi: "10.5281/zenodo.25661227"
+doi: "10.5281/zenodo.25675627"
 repository-code: "https://github.com/sunyeung222/surgical-sutures"
 license: CC-BY-4.0
 abstract: >-

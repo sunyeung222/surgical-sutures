@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.2.0 — 2026-12-27
 
 - Added bilingual controlled glossary: `docs/glossary.md` + `data/glossary.csv`
   (18 verified terms, each with source).

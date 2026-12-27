@@ -41,7 +41,7 @@ Requirements: Python 3.9+; `matplotlib` only for plotting.
 
 | File | Contents |
 |---|---|
-| `data/sutures.csv` | 136 material/brand records: composition, construction, USP/metric sizes, tensile retention, absorption, needles, tissues, contraindications, source |
+| `data/sutures.csv` | 155 material/brand records: composition, construction, USP/metric sizes, tensile retention, absorption, needles, tissues, contraindications, source |
 | `data/products.csv` | 638 product SKUs (code, brand, size, length, needle, colour) from public catalogues |
 | `data/needle-catalog.csv` | 75 needle codes with cross-manufacturer equivalents |
 | `data/tissue-guide.csv` | 31 tissue rows: healing time, support needed, commonly used class/sizes/needle, sources |
@@ -83,7 +83,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Every value needs a verifiable source.
 
 ## 中文说明
 
-手术缝合线结构化开放数据库：136 条材料/品牌记录、638 条产品 SKU、75 个针码、
+手术缝合线结构化开放数据库：155 条材料/品牌记录、638 条产品 SKU、75 个针码、
 31 条组织选线参考、79 条临床证据（带 DOI）、71 个厂家明示强度保持点位。
 材料、结构（单丝/编织）、USP 与公制规格、抗张强度保持、吸收时间、针型、
 适用组织与禁忌，每条记录带出处；查不到标 `unknown`（待核实），不编造。

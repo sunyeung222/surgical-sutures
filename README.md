@@ -49,12 +49,16 @@ Requirements: Python 3.9+; `matplotlib` only for plotting.
 | `data/needles.csv` | Needle point geometries and typical tissues |
 | `data/evidence.csv` | 79 RCTs / systematic reviews / meta-analyses with DOIs |
 | `data/tensile-curves.csv` | 71 manufacturer-stated retention points, 18 brands, plot-ready |
+| `data/regulatory.csv` | 137 regulatory records (FDA/CE/NMPA as sourced) |
+| `data/glossary.csv` | 18 verified bilingual glossary terms with sources |
+| `data/data-dictionary.csv` | 97 field definitions: unit, allowed values, `unknown` semantics, source requirement |
 
 Values that could not be verified are marked `unknown` （待核实）, never guessed.
 Where sources conflict, manufacturer IFU values are preferred and noted.
 
 ## Docs / 文档
 
+- `docs/glossary.md` — bilingual controlled glossary 双语受控术语表
 - `docs/selection-flowchart.md` — bilingual selection flowchart 选线流程图
 - `docs/advanced.md` — antibacterial / barbed / drug-eluting sutures 抗菌/倒刺/载药线进展
 - `docs/history.md`, `docs/faq.md`, `docs/veterinary.md`, `docs/benchmark.md`
@@ -63,10 +67,11 @@ Where sources conflict, manufacturer IFU values are preferred and noted.
 
 - [x] Core database with per-record sources 核心数据库
 - [x] Size converter, selection filter, bench-test processor 工具层
-- [ ] Regulatory registrations table (FDA/CE/NMPA) 注册记录表
+- [x] Regulatory registrations table (FDA/CE/NMPA) 注册记录表
+- [x] Bilingual glossary + data dictionary 双语术语表与数据字典
 - [ ] More brands/SKUs and evidence rows 扩品牌与证据
 - [ ] Static query page (GitHub Pages) 在线查询页
-- [ ] Zenodo DOI release
+- [x] Zenodo DOI release (10.5281/zenodo.25661227)
 
 ## Contributing / 贡献
 
@@ -88,6 +93,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Every value needs a verifiable source.
 材料、结构（单丝/编织）、USP 与公制规格、抗张强度保持、吸收时间、针型、
 适用组织与禁忌，每条记录带出处；查不到标 `unknown`（待核实），不编造。
 
+术语：`docs/glossary.md` 双语术语表，`data/glossary.csv` 机读词表，`data/data-dictionary.csv` 字段字典。
 工具：规格换算 `tools/suture_size.py`；按组织+支撑天数筛选候选
 `tools/select_suture.py`；拉伸/打结/体外降解测试数据统计作图
 `tools/test_data.py`（示例数据为合成数据，明确标注，非实测）。

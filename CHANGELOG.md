@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Added bilingual controlled glossary: `docs/glossary.md` + `data/glossary.csv`
+  (18 verified terms, each with source).
+- Added `data/data-dictionary.csv` (97 fields across 11 tables: unit, allowed
+  values, `unknown` semantics, source requirement).
+- `scripts/validate.py` now checks glossary sources/abbreviations, dictionary
+  coverage of every CSV field, and glossary doc completeness.
+
 ## v0.1.0 — 2026-12-27
 
 First public release. Research/education only, not for clinical use.

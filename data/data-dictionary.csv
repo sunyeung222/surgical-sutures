@@ -1,0 +1,98 @@
+table,field,description_en,description_zh,unit,allowed_values,unknown_semantics,source_requirement
+data-dictionary.csv,table,CSV table file name in data/,data/ 下 CSV 表文件名,—,file name ending .csv,never blank,must match an existing data table
+data-dictionary.csv,field,Column/field name in the table,表中的列/字段名,—,exact CSV header,never blank,must match CSV header exactly
+data-dictionary.csv,description_en,English field meaning,字段含义（英文）,—,free text,never blank,repository data model
+data-dictionary.csv,description_zh,Chinese field meaning,字段含义（中文）,—,free text,never blank,repository data model
+data-dictionary.csv,unit,Unit or designation system for field values,字段值单位或代号体系,—,unit text or —,— means no unit applies,state unit before numeric reuse
+data-dictionary.csv,allowed_values,Allowed values or value format,允许值或值格式,—,free text / enumerated list,never blank,validator and contributors follow this format
+data-dictionary.csv,unknown_semantics,Meaning of unknown/blank values in this field,该字段 unknown/空值的含义,—,free text,never blank,unknown never means zero unless stated
+data-dictionary.csv,source_requirement,Source requirement for values in this field,该字段值的出处要求,—,free text,never blank,contributors must meet this requirement
+evidence.csv,topic,Evidence topic/question,证据主题/问题,—,free text,never blank,paper source
+evidence.csv,study_type,Study design/type,研究设计/类型,—,free text such as RCT/systematic review/meta-analysis,never blank in validated rows,paper source
+evidence.csv,year,Publication year,发表年份,year,four-digit year,never blank in validated rows,paper source
+evidence.csv,population,Study population/setting,研究人群/场景,—,free text,unknown if abstract/full text does not state it,paper source
+evidence.csv,intervention,Intervention or exposure studied,研究的干预或暴露,—,free text,unknown if not stated,paper source
+evidence.csv,comparator,Comparator/control,对照组/对照干预,—,free text,unknown if not stated,paper source
+evidence.csv,key_finding,"Main finding as reported, with qualification",原文报告的主要发现及限定,—,free text,never blank in validated rows,must match paper wording/numbers
+evidence.csv,effect_size,Reported effect size with CI/p value where available,报告的效应量及可得的 CI/p 值,as reported,free text,unknown if not reported in checked source,must match paper
+evidence.csv,doi,Digital Object Identifier of the paper,论文 DOI,DOI,unique in table,never blank in validated rows,DOI must resolve or be verified in source
+evidence.csv,source,Verifiable source URL for the evidence row,证据行可核查来源 URL,URL,must contain http URL,never blank,publisher/PubMed/PMC URL
+glossary.csv,term_id,Stable glossary term identifier,稳定的术语表词条编号,—,SS-T###; unique,never blank,repository-controlled ID
+glossary.csv,term_en,Preferred English term,首选英文术语,—,unique case-insensitively,never blank,source-supported term
+glossary.csv,term_zh,Preferred Chinese term,首选中文术语,—,free text,never blank for verified terms,translation of preferred term
+glossary.csv,abbreviation,Abbreviation if the term has one,术语缩写（如有）,—,free text,blank means no abbreviation recorded,source-supported abbreviation
+glossary.csv,aliases,"Synonyms, spelling variants or near aliases",同义词、拼写变体或近义别名,—,semicolon-separated free text,blank means none recorded,aliases do not replace preferred term
+glossary.csv,scope,Terminology scope/category in this repository,本库术语范围/类别,—,free text category,never blank for verified terms,repository scope label
+glossary.csv,definition_en,English definition in repository wording,英文定义（本库表述）,—,free text,never blank for verified terms,must be supported by source field
+glossary.csv,definition_zh,Chinese definition in repository wording,中文定义（本库表述）,—,free text,never blank for verified terms,must match English definition meaning
+glossary.csv,notes,"Scope limits, distinctions and misuse warnings",范围限定、区别与误用提醒,—,free text,blank only if no qualification needed,must not add unsourced clinical advice
+glossary.csv,source,Verifiable source supporting term and definition,支持术语与定义的可核查出处,URL,must contain http URL for verified terms,never blank for verified terms,standard/regulator/IFU/literature source
+glossary.csv,status,Glossary verification status,术语表核实状态,—,verified | pending-source | deprecated,never blank,verified requires definitions and source
+needle-catalog.csv,needle_code,Manufacturer needle code,厂家针码,—,code text; unique with manufacturer,never blank,needle chart source
+needle-catalog.csv,manufacturer,Needle manufacturer,针厂家,—,free text,never blank,needle chart source
+needle-catalog.csv,point_type,Needle point geometry/type,针尖几何/类型,—,free text,never blank,needle chart source
+needle-catalog.csv,length_mm,Needle length,针长,mm,numeric,never blank in validated rows,needle chart source
+needle-catalog.csv,arc,Needle arc/curvature,针弧度/曲率,circle fraction,free text such as 1/2 circle,unknown if chart does not state it,needle chart source
+needle-catalog.csv,shape,Needle shape/body description,针形状/针身描述,—,free text,unknown if not stated,needle chart source
+needle-catalog.csv,typical_usp_sizes,Typical USP sizes paired with the needle in source,来源中与该针搭配的典型 USP 规格,USP size,free text range/list,unknown if not stated,needle chart source
+needle-catalog.csv,typical_tissues,Typical tissues stated by source; not a clinical recommendation,来源注明的典型组织；非临床推荐,—,free text,unknown if not stated,source wording required
+needle-catalog.csv,source,Verifiable source for the needle row,该针行可核查出处,URL,must contain http URL,never blank,chart/catalogue URL
+needles.csv,needle_type,Needle point/body type label,针尖/针身类型标签,—,free text,never blank,manufacturer chart source
+needles.csv,geometry,Point/body geometry description,针尖/针身几何描述,—,free text,never blank,manufacturer chart source
+needles.csv,typical_tissues,Typical tissues stated by source; not a clinical recommendation,来源注明的典型组织；非临床推荐,—,free text,never blank in validated rows,source wording required
+needles.csv,notes,Qualifications about use or limitations from source,来源注明的用途限定或限制,—,free text,unknown if no sourced note,must not add unsourced clinical advice
+needles.csv,source,Verifiable source for the needle type row,该针型行可核查出处,URL,non-empty; URL preferred,never blank,chart/catalogue source
+products.csv,product_code,Manufacturer product/SKU code,厂家产品/SKU 编号,—,unique in table,never unknown in validated rows,catalogue source
+products.csv,brand,Brand/product line name,品牌/产品线名,—,free text,never blank,catalogue source
+products.csv,manufacturer,Manufacturer name,厂家名,—,free text,never blank,catalogue source
+products.csv,material,Suture material for the SKU,该 SKU 的缝合线材料,—,free text,unknown if catalogue does not state it,catalogue source
+products.csv,usp_size,USP size of the SKU strand,该 SKU 线体 USP 规格,USP size,size designation,never blank,catalogue source
+products.csv,metric_size,Metric/Ph. Eur. size of the SKU strand,该 SKU 线体公制/欧洲药典规格,metric size,numeric designation,unknown if not stated,catalogue source
+products.csv,length_cm,Strand length,线长,cm,numeric or stated range,unknown if not stated,catalogue source
+products.csv,needle_code,Manufacturer needle code,厂家针码,—,code text,unknown if not stated,catalogue source
+products.csv,needle_length_mm,Needle length,针长,mm,numeric,unknown if not stated,catalogue source
+products.csv,needle_shape,Needle arc/shape and point description as catalogued,目录注明的针弧/形状与针尖描述,—,free text,unknown if not stated,catalogue source
+products.csv,colour,Strand colour/dye state as catalogued,目录注明的线体颜色/染色状态,—,free text,unknown if not stated,catalogue source
+products.csv,source,Verifiable source for the SKU row,该 SKU 行可核查出处,URL,must contain http URL,never blank,catalogue URL
+regulatory.csv,product_line,Regulated product line/device name,受监管产品线/器械名,—,free text,never blank,regulatory source
+regulatory.csv,manufacturer,Manufacturer/applicant name,厂家/申请人名,—,free text,never blank in validated rows,regulatory source
+regulatory.csv,material,Suture material if stated in regulatory record,监管记录注明的缝合线材料,—,free text,unknown if record does not state it,regulatory source
+regulatory.csv,region,Regulatory region/jurisdiction,监管地区/法域,—,free text such as US/EU/CN,never blank in validated rows,regulatory source
+regulatory.csv,registration_type,Registration/clearance type,注册/许可类型,—,free text such as 510(k)/CE/NMPA,never blank in validated rows,regulatory source
+regulatory.csv,registration_number,Registration/clearance number,注册/许可编号,—,identifier text,"unknown means unverified number, not unregistered",regulatory source
+regulatory.csv,year,Registration/clearance year if stated,注明的注册/许可年份,year,four-digit year,unknown if not stated,regulatory source
+regulatory.csv,status,Registration status as stated by source,来源注明的注册状态,—,free text,unknown if not stated,regulatory source; recheck before quoting current status
+regulatory.csv,source,Verifiable regulatory source URL,可核查监管来源 URL,URL,must contain http URL,never blank,regulator/database URL
+sutures.csv,material,Generic suture material or material family,缝合线通用材料或材料族,—,free text,unknown only if material cannot be verified,manufacturer/standard/literature source in source field
+sutures.csv,brand_examples,Example brand/product names for the material record,该材料记录的代表品牌/产品名,—,free text; semicolon-separated where multiple,unknown if no verified example,catalogue/IFU source
+sutures.csv,absorbable,Absorbability class,可吸收性分类,—,absorbable | nonabsorbable,never unknown in validated rows,source must support class
+sutures.csv,structure,Strand construction,线体结构,—,free text such as monofilament/braided,unknown if construction unverified,source must support construction
+sutures.csv,usp_sizes,USP size range or list stated for the record,记录注明的 USP 规格范围或列表,USP size,free text range/list,unknown if not stated by source,catalogue/IFU/standard source
+sutures.csv,metric_sizes,Metric/Ph. Eur. size range or list stated for the record,记录注明的公制/欧洲药典规格范围或列表,metric size,free text range/list,unknown if not stated by source,catalogue/IFU/standard source
+sutures.csv,tensile_retention,Manufacturer- or literature-stated tensile-strength retention profile,厂家或文献注明的抗张强度保持曲线/数值,% at stated time,free text with time points,"unknown means unverified, not zero retention",source must state values and times
+sutures.csv,absorption_time,Stated absorption/mass-resorption time or range,注明的吸收/质量吸收时间或范围,days/months as stated,free text range,"unknown means unverified, not non-absorbable",source must state absorption wording
+sutures.csv,needle_types,Needle types commonly supplied or stated for the record,该记录常见或注明的针型,—,free text,unknown if not stated,catalogue/IFU source
+sutures.csv,typical_tissues,Typical tissues/applications stated by source; not a clinical recommendation,来源注明的典型组织/应用；非临床推荐,—,free text,unknown if not stated,source wording required
+sutures.csv,contraindications,Contraindications or cautions stated by source,来源注明的禁忌或注意事项,—,free text,unknown if not stated; absence is not proof of none,IFU/source wording required
+sutures.csv,source,Verifiable source for the row,该行可核查出处,URL,must contain http URL,never blank in validated rows,manufacturer/standard/literature URL
+tensile-curves.csv,brand,Brand/product line for the retention point,强度保持点位的品牌/产品线,—,free text,never blank,manufacturer/source document
+tensile-curves.csv,material,Suture material for the retention point,强度保持点位的缝合线材料,—,free text,never blank in validated rows,source document
+tensile-curves.csv,usp_size,"USP size scope for the retention point, if stated",强度保持点位注明的 USP 规格范围,USP size,free text range/list,unknown if source gives material-level profile only,source document
+tensile-curves.csv,day,Time after implantation/exposure for the point,植入/暴露后时间点,days,numeric >=0,never blank,source document
+tensile-curves.csv,retention_pct,Manufacturer-stated tensile-strength retention percentage,厂家注明的抗张强度保持百分比,%,numeric 0-100,never blank; unknown values are not plotted as points,source document must state percentage
+tensile-curves.csv,source,Verifiable source URL for the point,该点位可核查来源 URL,URL,must contain http URL,never blank,manufacturer/source URL
+tissue-guide.csv,tissue,Tissue or anatomical site row label,组织或解剖部位行标签,—,free text,never blank,source required
+tissue-guide.csv,healing_time,Stated healing/support timeframe for the tissue row,该组织行注明的愈合/支撑时间范围,days/weeks as stated,free text range,unknown if not sourced,literature/guideline source
+tissue-guide.csv,support_needed,Stated duration or type of suture support needed,注明的缝合支撑时长或类型,days/weeks as stated,free text,unknown if not sourced,literature/guideline source
+tissue-guide.csv,recommended_material_class,Material class discussed in source for the tissue; research reference only,来源针对该组织讨论的材料类别；仅作研究参考,—,free text,never blank in validated rows,source wording required; not a clinical recommendation
+tissue-guide.csv,typical_usp_sizes,Typical USP sizes discussed for the tissue row,该组织行讨论的典型 USP 规格,USP size,free text range/list,unknown if not stated,source required
+tissue-guide.csv,needle_preference,Needle preference discussed in source,来源讨论的针型偏好,—,free text,unknown if not stated,source required
+tissue-guide.csv,notes,Qualifications and context for the row,该行限定与背景说明,—,free text,may be blank only if no qualification is needed,must not add unsourced clinical advice
+tissue-guide.csv,source,Verifiable source for the tissue row,该组织行可核查出处,URL,must contain http URL,never blank,literature/guideline URL
+usp-metric.csv,usp_size,USP suture size designation,USP 缝合线规格代号,USP size,unique size designation,never blank,USP-limit source
+usp-metric.csv,metric_size_synthetic,Metric/Ph. Eur. size for synthetic/non-absorbable class,合成/不可吸收类公制/欧洲药典规格,metric size,numeric designation,blank/unknown if not applicable,USP-limit source
+usp-metric.csv,diameter_min_mm,Minimum average diameter limit for synthetic/non-absorbable class,合成/不可吸收类平均直径下限,mm,numeric,never blank in validated rows,USP-limit source
+usp-metric.csv,diameter_max_mm,Maximum average diameter limit for synthetic/non-absorbable class,合成/不可吸收类平均直径上限,mm,numeric; >= diameter_min_mm,never blank in validated rows,USP-limit source
+usp-metric.csv,metric_size_gut,Metric/Ph. Eur. size for collagen/gut class,胶原/肠线类公制/欧洲药典规格,metric size,numeric designation,blank if gut class not listed for size,USP-limit source
+usp-metric.csv,diameter_gut_mm,Diameter range for collagen/gut class,胶原/肠线类直径范围,mm,range text,blank if gut class not listed for size,USP-limit source
+usp-metric.csv,source,Source for diameter limits,直径限值出处,URL,non-empty; URL preferred,never blank,standard-limit source

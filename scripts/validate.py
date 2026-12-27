@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate the surgical-sutures dataset. Exit 1 on any error."""
-import csv, os, sys
+import csv, glob, os, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 errors, warnings = [], []
@@ -111,6 +111,68 @@ for i, r in enumerate(regulatory, 2):
     if r["registration_number"].strip() == "unknown":
         warnings.append(f"regulatory.csv line {i} ({r['product_line']}): registration number unverified, marked unknown")
 
+
+glossary = read("glossary.csv")
+seen_term_ids, seen_terms, seen_abbr = set(), set(), {}
+for i, r in enumerate(glossary, 2):
+    for field in ("term_id", "term_en", "term_zh", "scope", "status"):
+        if not (r.get(field) or "").strip():
+            errors.append(f"glossary.csv line {i}: empty {field}")
+    if r["term_id"] in seen_term_ids:
+        errors.append(f"glossary.csv line {i}: duplicate term_id {r['term_id']}")
+    seen_term_ids.add(r["term_id"])
+    term_key = r["term_en"].strip().lower()
+    if term_key in seen_terms:
+        errors.append(f"glossary.csv line {i}: duplicate term_en {r['term_en']!r}")
+    seen_terms.add(term_key)
+    if r["status"] not in ("verified", "pending-source", "deprecated"):
+        errors.append(f"glossary.csv line {i}: bad status {r['status']!r}")
+    if r["status"] == "verified":
+        for field in ("definition_en", "definition_zh", "source"):
+            if not (r.get(field) or "").strip():
+                errors.append(f"glossary.csv line {i}: verified term missing {field}")
+        if "http" not in r["source"]:
+            errors.append(f"glossary.csv line {i}: verified term source has no URL")
+    abbr = (r.get("abbreviation") or "").strip()
+    if abbr:
+        key = (abbr.lower(), r["scope"].strip().lower())
+        if key in seen_abbr and seen_abbr[key] != r["term_en"]:
+            errors.append(f"glossary.csv line {i}: abbreviation {abbr!r} already used in scope {r['scope']!r}")
+        seen_abbr[key] = r["term_en"]
+
+dictionary = read("data-dictionary.csv")
+seen_dict = set()
+for i, r in enumerate(dictionary, 2):
+    for field in ("table", "field", "description_en", "description_zh", "unit",
+                  "allowed_values", "unknown_semantics", "source_requirement"):
+        if not (r.get(field) or "").strip():
+            errors.append(f"data-dictionary.csv line {i}: empty {field}")
+    key = (r["table"], r["field"])
+    if key in seen_dict:
+        errors.append(f"data-dictionary.csv line {i}: duplicate {key}")
+    seen_dict.add(key)
+
+for path in sorted(glob.glob(os.path.join(ROOT, "data", "*.csv"))):
+    table = os.path.basename(path)
+    with open(path, newline="") as f:
+        header = next(csv.reader(f))
+    for field in header:
+        if (table, field) not in seen_dict:
+            errors.append(f"data-dictionary.csv: missing {table}:{field}")
+    for dict_table, dict_field in seen_dict:
+        if dict_table == table and dict_field not in header:
+            errors.append(f"data-dictionary.csv: stale {table}:{dict_field}")
+
+glossary_doc_path = os.path.join(ROOT, "docs", "glossary.md")
+if os.path.exists(glossary_doc_path):
+    with open(glossary_doc_path, encoding="utf-8") as f:
+        glossary_doc = f.read()
+    for r in glossary:
+        if r["term_en"] not in glossary_doc:
+            errors.append(f"docs/glossary.md: missing term {r['term_en']!r}")
+else:
+    errors.append("docs/glossary.md: missing")
+
 for w in warnings:
     print("WARN:", w)
 if errors:
@@ -119,5 +181,6 @@ if errors:
     sys.exit(1)
 print(f"OK: {len(sutures)} suture records, {len(products)} products, {len(catalog)} needle codes, "
       f"{len(guide)} tissue-guide rows, {len(evidence)} evidence rows, {len(curves)} tensile-curve points, "
-      f"{len(regulatory)} regulatory records, {len(usp)} USP sizes, {len(needles)} needle types; "
+      f"{len(regulatory)} regulatory records, {len(usp)} USP sizes, {len(needles)} needle types, "
+      f"{len(glossary)} glossary terms, {len(dictionary)} data-dictionary fields; "
       f"{len(warnings)} unknown-value warnings")

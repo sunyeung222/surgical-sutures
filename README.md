@@ -101,3 +101,19 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Every value needs a verifiable source.
 **仅供研究学习，不可直接用于临床**；临床选线遵循具体产品 IFU。
 许可证：代码 Apache-2.0，自有数据与文档 CC BY 4.0，第三方内容按
 `source` 字段注明来源。
+
+---
+
+## Support
+
+This is independent, self-funded research with no institutional or company
+backing. If this database is useful to you, a small donation helps cover
+computing, hosting and archiving costs.
+
+Donations are accepted in **USDC on Base network** only:
+
+`0x83060b5f333c68658a36ee143eeec7f6ec46bc46`
+
+Please send **USDC on the Base network** to this address. Do not send other
+tokens or use other networks (such as Ethereum mainnet or Tron); funds sent
+on the wrong network may be lost.

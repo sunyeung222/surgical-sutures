@@ -117,3 +117,5 @@ Donations are accepted in **USDC on Base network** only:
 Please send **USDC on the Base network** to this address. Do not send other
 tokens or use other networks (such as Ethereum mainnet or Tron); funds sent
 on the wrong network may be lost.
+
+Current open project on Manifund: [Open verification toolkit for personalised medical device data](https://manifund.org/projects/open-verification-toolkit-for-personalised-medical-device-data).

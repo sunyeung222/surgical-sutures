@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Suture candidate selector (research/education only, NOT clinical advice).
+"""Suture candidate selector.
+
+仅供研究教学，不用于临床决策。
+Research/education only, not for clinical decision-making.
 
 Filters data/tissue-guide.csv by tissue keyword and data/sutures.csv by
 required support duration, then prints candidate material classes and
@@ -50,7 +53,8 @@ def main(argv=None):
     p.add_argument("--list-tissues", action="store_true")
     p.add_argument("--self-test", action="store_true")
     a = p.parse_args(argv)
-    print("Research/education only - not clinical advice. Follow the product IFU.")
+    print("仅供研究教学，不用于临床决策。")
+    print("Research/education only, not for clinical decision-making. Follow the product IFU.")
     if a.list_tissues:
         for r in read("tissue-guide.csv"):
             print("-", r["tissue"])

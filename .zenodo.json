@@ -1,6 +1,6 @@
 {
   "title": "Surgical Sutures — structured open database",
-  "description": "Structured open database of surgical sutures: 136 material/brand records, 638 product SKUs, 75 needle codes, 31 tissue-guide rows, 66 evidence records, 57 regulatory records, tensile-retention curves, and selection/bench-data tools. Every record sourced; unverified values marked unknown. Research/education only, not for clinical use. Code: Apache-2.0. Data and docs: CC BY 4.0. Third-party content remains under its own source/licence as cited per record.",
+  "description": "Structured open database of surgical sutures: material and brand records, product SKUs, needle codes, tissue-guide rows, evidence records, regulatory records, manufacturer-stated tensile-retention points, and selection and bench-data tools. Every record sourced; unverified values marked unknown. Research/education only, not for clinical decision-making. Code: Apache-2.0. Data and docs: CC BY 4.0. Third-party content remains under its own source/licence as cited per record.",
   "creators": [
     {
       "name": "sunyeung222"

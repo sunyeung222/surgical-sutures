@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Suture bench-test data processing (research/education only).
+"""Suture bench-test data processing.
+
+仅供研究教学，不用于临床决策。
+Research/education only, not for clinical decision-making.
+
+Data nature: statistics and plots describe the input CSV exactly as
+provided by the user; this tool makes no measurement of its own. The
+--make-example file is synthetic demonstration data, not measurements.
 
 Reads a CSV of bench measurements and prints per-group statistics,
 optionally saving a plot. Expected columns:
@@ -33,10 +40,18 @@ def make_example(path):
         w.writerows(rows)
     print(f"wrote synthetic example ({len(rows)} rows) to {path}")
 
+DISCLAIMER = ("仅供研究教学，不用于临床决策。"
+              " Research/education only, not for clinical decision-making.")
+
 def load(path):
     with open(path, newline="", encoding="utf-8") as f:
-        lines = [ln for ln in f if not ln.startswith("#")]
-    return list(csv.DictReader(lines))
+        raw = f.readlines()
+    synthetic = any("SYNTHETIC" in ln.upper() for ln in raw if ln.startswith("#"))
+    lines = [ln for ln in raw if not ln.startswith("#")]
+    rows = list(csv.DictReader(lines))
+    rows_synthetic = synthetic
+    load.synthetic = rows_synthetic
+    return rows
 
 def summarise(rows):
     groups = defaultdict(list)
@@ -54,6 +69,9 @@ def plot(rows, path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    plt.rcParams["font.family"] = "sans-serif"
+    plt.rcParams["font.sans-serif"] = ["Noto Sans CJK JP", "Noto Sans CJK SC", "DejaVu Sans",
+                                       "Noto Sans CJK JP", "Noto Serif CJK SC"]
     series = defaultdict(list)
     for r in rows:
         if r["test_type"].startswith("degradation") and r.get("day"):
@@ -70,7 +88,10 @@ def plot(rows, path):
                      yerr=[statistics.stdev(by_day[d]) if len(by_day[d]) > 1 else 0 for d in days],
                      marker="o", capsize=3, label=g)
     plt.xlabel("Day"); plt.ylabel("Strength retention (%)")
-    plt.title("In-vitro degradation (input data as provided)")
+    plt.title("In-vitro degradation (input data as provided; "
+              + ("SYNTHETIC example data, not measurements" if getattr(load, "synthetic", False)
+                 else "data nature as provided by user, not verified by this tool") + ")")
+    plt.figtext(0.01, 0.01, DISCLAIMER, fontsize=7, ha="left")
     plt.legend(); plt.grid(alpha=0.3); plt.tight_layout()
     plt.savefig(path, dpi=150)
     print(f"plot saved to {path}")
@@ -82,6 +103,7 @@ def main(argv=None):
     p.add_argument("--plot", metavar="PATH")
     p.add_argument("--self-test", action="store_true")
     a = p.parse_args(argv)
+    print(DISCLAIMER)
     if a.make_example:
         make_example(a.make_example); return 0
     if a.self_test:
@@ -97,6 +119,9 @@ def main(argv=None):
     if not a.csv:
         p.error("give a CSV path, --make-example, or --self-test")
     rows = load(a.csv)
+    print("Data nature: " + ("SYNTHETIC example data, not measurements."
+          if getattr(load, "synthetic", False) else
+          "input data as provided by user; not measured or verified by this tool."))
     print(f"{'group':<16}{'test_type':<34}{'day':<5}{'n':<4}{'mean':>9}{'sd':>8}{'min':>9}{'max':>9}")
     for g, t, d, n, mean, sd, lo, hi in summarise(rows):
         print(f"{g:<16}{t:<34}{d:<5}{n:<4}{mean:>9.2f}{sd:>8.2f}{lo:>9.2f}{hi:>9.2f}")

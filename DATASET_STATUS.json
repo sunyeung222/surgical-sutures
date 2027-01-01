@@ -9,7 +9,7 @@
   "local_git_head": null,
   "zenodo_concept_doi": null,
   "zenodo_version_doi": "10.5281/zenodo.25675627",
-  "generated_at": "2026-12-31T13:43:12+08:00",
+  "generated_at": "2027-01-01T17:02:15+08:00",
   "generated_by": "scripts/status.py (counts computed from data/*.csv)",
   "tables": [
     {
@@ -49,12 +49,12 @@
         "doi",
         "source"
       ],
-      "rows": 387,
-      "unique_rows": 387,
+      "rows": 417,
+      "unique_rows": 417,
       "first_field": "topic",
-      "first_field_unique": 386,
+      "first_field_unique": 416,
       "empty_cells": 0,
-      "unknown_cells": 11,
+      "unknown_cells": 17,
       "completeness": 1.0,
       "core_included": true
     },
@@ -264,8 +264,8 @@
       "core_included": true
     }
   ],
-  "total_record_count": 1818,
-  "core_record_count": 1703,
+  "total_record_count": 1848,
+  "core_record_count": 1733,
   "core_definition": "Sum of rows over all data/*.csv business tables, excluding glossary.csv and data-dictionary.csv. This is a record count across tables of different kinds (entities, evidence, regulatory records, reference rows), not a count of unique entities.",
   "core_tables": [
     "evidence",
@@ -282,7 +282,7 @@
     "data-dictionary",
     "glossary"
   ],
-  "unknown_cells_total": 739,
+  "unknown_cells_total": 745,
   "unique_entity_estimate": null,
   "unique_entity_estimate_method": "Not estimated: tables have no stable cross-table entity IDs yet, so a unique-entity total would be false precision. Per-table first_field_unique is reported as the only defensible approximation.",
   "last_pushed_at": "2026-12-28T17:35:00+08:00",
@@ -295,7 +295,7 @@
     "online_snapshot_source": "Phase 1 audit 2026-12-28: GitHub main README/data row counts read via connector; concept DOI not recorded in repo, left null rather than guessed",
     "row_diff_local_minus_online": {
       "data-dictionary": 0,
-      "evidence": 244,
+      "evidence": 274,
       "glossary": 0,
       "needle-catalog": 0,
       "needles": 0,
@@ -307,7 +307,7 @@
       "usp-metric": 0
     },
     "tables_ahead_or_behind": {
-      "evidence": 244,
+      "evidence": 274,
       "regulatory": 112
     },
     "summary": "Local copy is ahead of the last pushed snapshot; unpushed records are accumulating locally."
